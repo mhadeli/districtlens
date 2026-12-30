@@ -1,0 +1,79 @@
+Districts: 156 (VA 131, MD 24, DC 1); all mapped
+
+Missing from ACS rent: 0
+
+Rent too uncertain to rank (CV > 30%): 1
+                district_name  median_rent_monthly  moe_rent  cv_rent
+Colonial Beach Public Schools                620.0     459.0     0.45
+
+Teacher count contradicted by CRDC and by the prior year (not ranked): 4
+                    district_name  teacher_fte  crdc_teacher_fte  prior_teacher_fte
+  Buena Vista City Public Schools       148.35             69.25              61.75
+Mecklenburg County Public Schools       415.14            273.50             243.25
+   Winchester City Public Schools       247.54            352.29             358.50
+       York County Public Schools      2434.85            936.49             935.00
+
+Spending per pupil changed more than 25% in a year (left out of Q2 trends): 4
+                     district_name  spend_per_pupil  prior_spend_per_pupil
+     Calvert County Public Schools        20919.626              14606.041
+     Garrett County Public Schools        28990.738              19520.286
+        Kent County Public Schools        54575.635              22237.007
+Queen Anne's County Public Schools        31711.943              17539.597
+
+CRDC enrollment more than 10% off CCD: 4
+                    district_name  enrollment  crdc_enrollment
+    Grayson County Public Schools        1576             1982
+   New Kent County Public Schools        3535             2948
+      Scott County Public Schools        4268             3411
+Southampton County Public Schools        2523             2829
+
+Counselor count differs more than 25% between CRDC and CCD (never a priority district): 21
+                      district_name  counselor_fte  ccd_counselor_fte
+         Kent County Public Schools           7.00               5.00
+    Albemarle County Public Schools          77.83              53.83
+    Arlington County Public Schools          85.60             124.50
+    Buena Vista City Public Schools           4.00               1.75
+    Charlotte County Public Schools          10.05               5.00
+      Colonial Beach Public Schools           1.00               3.00
+        Craig County Public Schools           2.00               1.00
+     Culpeper County Public Schools          10.00              23.00
+       Danville City Public Schools          24.00              15.00
+        Essex County Public Schools           2.20               3.00
+        Giles County Public Schools          10.00               7.00
+     Highland County Public Schools           1.50               1.00
+      Lynchburg City Public Schools          32.00              19.00
+      Madison County Public Schools           5.00               7.00
+  Manassas Park City Public Schools          10.00              15.00
+  Mecklenburg County Public Schools          11.00              18.75
+Prince George County Public Schools          19.00              14.00
+          Salem City Public Schools          26.00              13.00
+     Waynesboro City Public Schools          12.00               5.00
+          West Point Public Schools           3.00               2.00
+     Winchester City Public Schools          15.00              10.93
+
+No nurses reported: 4
+                  district_name
+  Baltimore City Public Schools
+Frederick County Public Schools
+ Highland County Public Schools
+      West Point Public Schools
+
+median_rent_monthly outside 500-3,500: 0
+
+pay_proxy outside 40,000-130,000: 3
+                      district_name  pay_proxy
+District of Columbia Public Schools 141793.219
+    Buena Vista City Public Schools  31486.350
+         York County Public Schools  29716.410
+
+pupil_teacher_ratio outside 8-25: 3
+                  district_name  pupil_teacher_ratio
+Buena Vista City Public Schools                5.770
+ Highland County Public Schools                7.502
+     York County Public Schools                5.227
+
+spend_per_pupil outside 8,000-35,000: 1
+             district_name  spend_per_pupil
+Kent County Public Schools        54575.635
+
+VA ranking vs. a teacher-salary-only pay proxy: Spearman rho = 0.97
