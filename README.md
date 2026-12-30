@@ -12,7 +12,7 @@ Teacher pay, rent, school staffing and funding for all 156 county and city schoo
 Stafford County, VA: median rent takes 31% of estimated teacher pay there, ahead of Spotsylvania (29%), Poquoson (28%) and Loudoun (28%). Rent takes 22% of pay in the typical DC metro county and 15% elsewhere. Pay does not keep up with rent: each extra $1,000 of yearly rent comes with about $2,200 more pay, when holding rent at 25% of pay would take $4,000.
 
 **Do schools with the greatest need get the most support?**
-Not for counselors: the typical higher-poverty county has 287 students per counselor and the typical lower-poverty county has 284. Overall, 117 of 156 counties report more than the 250 students per counselor that the American School Counselor Association advises, and reaching 250 would take about 1,300 more counselors, 155 of them in Baltimore City. Money follows need in Maryland, where 10 points more child poverty goes with about $2,700 more per pupil, but barely in Virginia, at about $300.
+Not for counselors: the typical higher-poverty county has 287 students per counselor and the typical lower-poverty county has 284. Overall, 117 of 156 counties report more than the 250 students per counselor that the American School Counselor Association advises, and reaching 250 would take about 1,300 more counselors, 155 of them in Baltimore City. In 36 priority counties, child poverty and students per counselor are both above the median; Radford City (569 students per counselor) and Baltimore City (543) are the highest. Money follows need in Maryland, where 10 points more child poverty goes with about $2,700 more per pupil, but barely in Virginia, at about $300.
 
 ![Dashboard comparing school resources with need by county](docs/dashboard-needs.png)
 
@@ -93,7 +93,7 @@ flowchart LR
 - **Estimated pay is not a salary.** It is all instructional pay, including aides and substitutes, divided by the number of teachers. It runs above average teacher pay and far above starting pay. In Virginia, a version using teacher salaries alone ranks counties almost identically (rank correlation 0.97).
 - **Rent covers all renters and unit sizes**, not what a teacher pays. Pay is before tax and assumes one earner.
 - **Five counties are not rated on affordability.** Colonial Beach's rent estimate is too uncertain. York County, Winchester, Mecklenburg and Buena Vista reported teacher counts that two other federal counts contradict.
-- **21 counties have conflicting counselor counts** between two federal sources. They are never listed as priorities.
+- **21 counties have conflicting counselor counts** between two federal sources. They are never listed as priorities, and they are left out of the 287 and 284 comparison and the 1,300 counselors needed. The 117 includes 11 of them.
 - **Zero nurses may not mean no nurses.** Schools report only their own staff, and some county health departments employ school nurses. Baltimore City and Frederick County, MD both report zero.
 - **Four Maryland counties are left out of the spending comparison.** Calvert, Garrett, Kent and Queen Anne's reported spending per pupil 43% to 145% higher than the year before. Spending is not adjusted for local costs.
 - **DC means DC Public Schools only.** Charter schools are excluded because Census publishes a single rent figure for all of DC.
