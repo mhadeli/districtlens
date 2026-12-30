@@ -1,0 +1,100 @@
+---
+title: "DistrictLens: County Snapshot"
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    toc: false
+    format-links: false
+  typst:
+    papersize: us-letter
+    margin: {x: 0.9in, y: 0.8in}
+    fontsize: 10.5pt
+execute:
+  echo: false
+jupyter: python3
+---
+
+```{python}
+#| tags: [parameters]
+leaid = "5101260"
+```
+
+```{python}
+#| output: asis
+import pandas as pd
+
+raw = pd.read_csv("../data/marts/mart_district_pay_rent.csv", dtype={"leaid": str})
+match = raw[raw.leaid == str(leaid)]
+if match.empty:
+    raise ValueError(f"No county with leaid {leaid}; see data/marts/mart_district_pay_rent.csv")
+r = match.iloc[0]
+
+# Same exclusions as the dashboard: figures the QA flags contradict never enter a table, rank or median.
+d = raw.assign(
+    pay_proxy=raw.pay_proxy.mask(raw.teacher_fte_suspect),
+    pupil_teacher_ratio=raw.pupil_teacher_ratio.mask(raw.teacher_fte_suspect),
+    median_rent_monthly=raw.median_rent_monthly.mask(raw.rent_unreliable),
+    rent_to_pay_pct=raw.rent_to_pay_pct.mask(raw.low_reliability),
+    spend_per_pupil=raw.spend_per_pupil.mask(raw.spend_suspect),
+)
+is_dc = r.state_abbr == "DC"
+state = d[d.state_abbr == r.state_abbr]
+peers = d[d.is_dc_metro] if is_dc else d[d.peer_group == r.peer_group]
+peer_name = "DC metro counties" if is_dc else f"{r.state_abbr} counties of the same type ({r.locale_group.lower()})"
+
+ranked = peers.rent_to_pay_pct.dropna()
+region = d.rent_to_pay_pct.median()
+
+if r.rent_unreliable:
+    p1 = ("**Rent is not reported here.** The Census rent estimate for this county is too uncertain to use "
+          f"(margin of error \\${r.moe_rent:,.0f} a month), so no rent-to-pay figure is given.")
+elif r.teacher_fte_suspect:
+    p1 = (f"**Pay is not estimated here.** The school system reported {r.teacher_fte:,.0f} teachers, but two other federal "
+          f"counts show {r.crdc_teacher_fte:,.0f} and {r.prior_teacher_fte:,.0f}. Check the count before citing any pay figure.")
+else:
+    side = "above" if r.rent_to_pay_pct > 0.30 else "within"
+    p1 = (f"Median rent is **\\${r.annual_rent:,.0f} a year, {r.rent_to_pay_pct:.1%} of estimated teacher pay**, "
+          f"{side} the common 30% affordability guideline.")
+
+if r.low_reliability:
+    p2 = f"It is not ranked. Across the region, the median county's rent takes {region:.1%} of estimated pay."
+else:
+    rank = int((ranked > r.rent_to_pay_pct).sum()) + 1
+    p2 = (f"That ranks **{rank} of {len(ranked)}** among {peer_name}, where 1 is the least affordable. "
+          f"The regional median is {region:.1%}.")
+
+poverty = f"Child poverty is {r.child_poverty_pct:.1%}."
+if r.spend_suspect:
+    p3 = (f"Reported spending per pupil moved from \\${r.prior_spend_per_pupil:,.0f} to "
+          f"\\${r.spend_per_pupil:,.0f} in one year, "
+          f"so it is not compared with other counties. {poverty}")
+else:
+    base, base_name = (d, "regional") if is_dc else (state, r.state_abbr)
+    mid = base.spend_per_pupil.median()
+    p3 = (f"The school system spends **\\${r.spend_per_pupil:,.0f} per pupil**, "
+          f"{'above' if r.spend_per_pupil > mid else 'below'} the {base_name} median of \\${mid:,.0f}. {poverty}")
+
+rows = [("Estimated pay per teacher", "pay_proxy", "${:,.0f}"), ("Median monthly rent", "median_rent_monthly", "${:,.0f}"),
+        ("Rent as a share of pay", "rent_to_pay_pct", "{:.1%}"), ("Pupils per teacher", "pupil_teacher_ratio", "{:.1f}"),
+        ("Spending per pupil", "spend_per_pupil", "${:,.0f}"), ("Child poverty", "child_poverty_pct", "{:.1%}"),
+        ("Median household income", "median_hh_income", "${:,.0f}"), ("Students enrolled", "enrollment", "{:,.0f}")]
+show = lambda v, f: "Not rated" if pd.isna(v) else f.format(v).replace("$", "\\$")
+
+print(f"## {r.district_name}, {r.state_abbr}\n\nSchool year 2023-24\n")
+print(f"### Talking points\n\n1. {p1}\n2. {p2}\n3. {p3}\n")
+print("### Key figures\n")
+print(f"| | This county |{'' if is_dc else f' {r.state_abbr} median |'} Region median |")
+print("|:--|--:|" + ("" if is_dc else "--:|") + "--:|")
+for label, c, f in rows:
+    print(f"| {label} | {show(d.loc[r.name, c], f)} |{'' if is_dc else f' {show(state[c].median(), f)} |'} {show(d[c].median(), f)} |")
+```
+
+### Read before citing
+
+- **Estimated pay is not a salary.** It is all instructional pay, including aides and substitutes, divided by the number of teachers. It runs above average teacher pay and far above starting pay.
+- **Rent covers all renters and unit sizes**, not what a teacher pays. Pay is before tax and assumes one earner.
+- **Region** means the 156 county and city school systems of Virginia, Maryland and DC. DC is DC Public Schools only; charter schools are excluded.
+- **Rent, income and poverty are 2020-2024 averages** (ACS 5-Year), because 1-year data skips areas with fewer than 65,000 people.
+
+Sources: NCES Common Core of Data, EDGE and F-33 school finance (2023-24); Census ACS 5-Year 2020-2024.
